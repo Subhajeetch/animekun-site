@@ -4,23 +4,26 @@
     <br />
     <p>
         <a href="https://discord.gg/6DhssCN2Ph"><img src="https://img.shields.io/badge/join_our-discord-5865F2?logo=discord&logoColor=white" alt="Discord server" /></a>
-        <a href="https://github.com/discordjs/animekun-site/commits/main"><img src="https://img.shields.io/github/last-commit/subhajeetch/animekun-site.svg?logo=github&logoColor=ffffff" alt="Last commit." /></a>
+        <a href="https://github.com/Subhajeetch/animekun-site/commits/main"><img src="https://img.shields.io/github/last-commit/subhajeetch/animekun-site.svg?logo=github&logoColor=ffffff" alt="Last commit." /></a>
         <a href="https://graphql.org/">
           <img src="https://img.shields.io/badge/GraphQL-E10098?logo=graphql&logoColor=white" alt="graphql" />
         </a>
-        <a href="https://hono.dev/">
-          <img src="https://img.shields.io/badge/Hono-%23F7B500.svg?logoColor=ffffff" alt="Hono.js" />
+        <a href="https://vite.dev/">
+          <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" />
+        </a>
+        <a href="https://react.dev/">
+          <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React" />
         </a>
     </p>
 </div>
 
 > [!IMPORTANT]
 >
-> The content provided by this web app is not owned by me and is not hosted by me. All content belongs to its respective owners. This web app is for educational purposes only and demonstrates how to build web applications using GraphQL, REST APIs & Iframes in a responsible manner.
+> The content provided by this web app is not owned by me and is not hosted by me. All content belongs to its respective owners. This web app is for educational purposes only and demonstrates how to build client-side web applications using GraphQL, REST APIs & Iframes in a responsible manner.
 
 ## About
 
-An open-source anime streaming website with advanced features, modern UI, and an improved viewing experience compared to existing platforms.
+An open-source client-side anime streaming website built with React, Vite, Tailwind CSS, and direct browser queries to AniList GraphQL and episode mapping APIs — ready for zero-backend static hosting on Cloudflare Pages.
 
 <br />
 
@@ -47,12 +50,7 @@ An open-source anime streaming website with advanced features, modern UI, and an
 
 ## Getting Started
 
-For installation, local development, environment variables, and deployment instructions, see the [usage guide](docs/USAGE.md).
-
-The applications also have their own documentation:
-
-- [Main Frontend App](apps/site/README.md)
-- [API App](apps/akapi/README.md)
+For installation, local development, testing, and Cloudflare Pages deployment instructions, see the [usage guide](docs/USAGE.md).
 
 ## Contributing
 

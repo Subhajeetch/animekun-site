@@ -1,9 +1,6 @@
 # Usage
 
-Animekun is a pnpm workspace managed with Turborepo. The repository contains the following applications:
-
-- [`apps/site`](../apps/site/README.md) - the Next.js web application, configured for Cloudflare Workers through OpenNext.
-- [`apps/akapi`](../apps/akapi/README.md) - the Hono API service used during local development.
+Animekun is a single-package client-side React + Vite application. All anime metadata, search, genres, episode mappings, and player embeds are fetched directly in the browser with client-side TTL caching and toast error handling—no backend API server or `.env` configuration is required.
 
 ## Prerequisites
 
@@ -15,58 +12,53 @@ Install the following before starting:
 
 ## Clone and install
 
-Clone the repository and install all workspace dependencies:
-
 ```bash
 git clone https://github.com/Subhajeetch/animekun-site.git
 cd animekun-site
 pnpm install
 ```
 
-## Configure the site
-
-The site reads its API URL from an environment variable. Create the local environment file from the example:
-
-```bash
-cp apps/site/xx.env.local.example apps/site/.env.local
-```
-
-The example points to the local API at `http://localhost:3001`. If you are using a separately hosted API, replace `API_URL` with that API's public URL.
-
 ## Run locally
 
-Start all development applications from the repository root:
+Start the Vite development server:
 
 ```bash
 pnpm dev
 ```
 
-> Open the site at [http://localhost:3000](http://localhost:3000). The local API runs at [http://localhost:3001](http://localhost:3001).
+Open the site at [http://localhost:5173](http://localhost:5173).
 
-You can also run an individual application: (if u want)
+## Build, check, and test
 
-```bash
-pnpm --filter site dev
-pnpm --filter hono dev
-```
-
-## Build and check the project
-
-Run the workspace build, lint, or type checks from the repository root:
+Run verification scripts from the repository root:
 
 ```bash
-pnpm build
-pnpm lint
 pnpm check-types
+pnpm lint
+pnpm test
+pnpm build
 ```
 
-For application-specific commands and configuration details, read the documentation for the [site app](../apps/site/README.md) and [AKAPI app](../apps/akapi/README.md).
+You can also preview the compiled production bundle locally before deploying:
 
-## Application documentation
+```bash
+pnpm preview
+```
 
-(For deployment to vercel or cloudflare)
+## Deploy to Cloudflare Pages
 
-Read each application README for details specific to that application:
+Because Animekun is a fully client-side React + Vite SPA, it deploys directly to Cloudflare Pages with no serverless backend or environment variables:
 
-- [Deploying and configuring the site](../apps/site/README.md)
-- [Running and building AKAPI](../apps/akapi/README.md)
+1. Open the Cloudflare dashboard, go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Select your repository and branch.
+3. Configure the build settings:
+   - **Framework preset:** `Vite` (or `None`)
+   - **Build command:** `pnpm build`
+   - **Build output directory:** `dist`
+4. Optional environment variable: set `NODE_VERSION` to `20` (or `22`) if Cloudflare defaults to an older Node.js runtime. No `API_URL` or secret keys are required.
+5. Click **Save and Deploy**.
+
+### Routing and Caching Notes
+
+- Cloudflare Pages automatically serves `dist/index.html` in SPA mode for client-side routes (`/home`, `/genres`, `/genre/:genre`, `/anime/:animeId`, `/watch/:animeId`, `/watch-list`, `/history`) when no `404.html` file is present.
+- `public/_headers` configures immutable long-lived caching (`max-age=31536000, immutable`) for Vite's hashed assets under `/assets/*`.

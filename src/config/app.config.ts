@@ -22,8 +22,8 @@ const config = {
   },
   // External community & social links shown in the navigation drawer
   SOCIAL_LINKS: {
-    DISCORD: "https://discord.gg/animekun",
-    INSTAGRAM: "https://instagram.com/animekun",
+    DISCORD: "https://discord.com/invite/6DhssCN2Ph",
+    INSTAGRAM: "https://instagram.com/animekun.gg",
   },
 } as const;
 
